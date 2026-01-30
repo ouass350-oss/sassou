@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Pour Salma 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #ffe4ef, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 360px;
+      background: white;
+      border-radius: 22px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+      animation: fade 0.6s ease;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d79;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .envelope {
+      font-size: 90px;
+      cursor: pointer;
+      animation: pulse 1.6s infinite;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff4d79;
+      color: white;
+    }
+
+    .no {
+      background: #f2f2f2;
+      color: #666;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: explode 1.5s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes explode {
+      0% {
+        transform: scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="app">
+    <h1>Pour Salma 💕</h1>
+    <p>Clique sur l’enveloppe 💌</p>
+    <div class="envelope" onclick="openLetter()">💌</div>
+  </div>
+
+  <script>
+    let step = 0;
+
+    const questions = [
+      "Veux-tu être ma petite copine ? 💖",
+      "Tu es vraiment sûre ? 🥺",
+      "Genre… vraiment vraiment ? 😳",
+      "Après ça, il n’y a plus de retour possible 💕"
+    ];
+
+    function openLetter() {
+      document.getElementById("app").innerHTML = `
+        <h1>Salma 💗</h1>
+        <p id="question">${questions[0]}</p>
+        <div class="buttons">
+          <button class="yes" onclick="yesClick()">Oui 💖</button>
+          <button class="no" onclick="noClick()">Non 😅</button>
+        </div>
+      `;
+    }
+
+    function yesClick() {
+      step++;
+      if (step < questions.length) {
+        document.getElementById("question").innerText = questions[step];
+      } else {
+        finalScreen();
+        explodeHearts();
+      }
+    }
+
+    function noClick() {
+      const noBtn = document.querySelector(".no");
+      noBtn.innerText = "Hmm… réfléchis encore 😶";
+      setTimeout(() => {
+        noBtn.style.display = "none";
+      }, 700);
+    }
+
+    function finalScreen() {
+      document.getElementById("app").innerHTML = `
+        <h1>💖💖💖</h1>
+        <p>
+          Je voulais juste te dire que<br>
+          tu est la meilleure copine du mondeeee 🥹<br><br>
+          JE T'AIMEEE 💌
+        </p>
+      `;
+    }
+
+    function explodeHearts() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.setProperty("--x", `${Math.random() * 300 - 150}px`);
+        heart.style.setProperty("--y", `${Math.random() * -300}px`);
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
